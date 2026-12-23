@@ -16,6 +16,28 @@ python train_val_no_wfc.py --help
 
 For raw data conversion and band plots, also provide an ABACUS-enabled ASE installation (ase_abacus), PYATB 1.1.2, mpi4py and a compatible MPI runtime. The model alone can use preprocessed data. The repository excludes datasets, pseudopotentials, basis files and trained weights. The small file `nets/Jd.pt` contains fixed rotation matrices. Load only trusted PyTorch files.
 
+## Data availability
+
+[Download NextHAM-V2-Data from SCNet](https://dzefile.hpccube.com:65011/efile/s/w/bmV4dGhhbQ==_46ce637ba881ad40&) with extraction code **OFhv**. The current link expires on **6 May 2028**. If the link expires, please open an issue in this repository.
+
+These are preprocessed training and evaluation samples. Download README.txt, prepare_splits.py and the folders for your experiment. Keep the directory layout. The collection spans tens of terabytes, so download only the subsets you need.
+
+| Experiment | Required folders | Training entries | Validation | Test |
+| --- | --- | ---: | ---: | ---: |
+| benchmark | Materials-HAM-SOC | 12,000 | 2,000 | 3,000 |
+| bulk | Bulk-additional and Materials-HAM-SOC (train and val) | 65,210 | 4,799 | — |
+| c2db | C2DB | 10,618 | 2,657 | — |
+
+The original training list contains two repeated IDs (mp-4622 and mp-30031). The released lists preserve both occurrences of each ID and the original ordering. The expanded bulk training list combines the original 12,000 entries with 53,210 additional entries. The C2DB training split includes 3,000 samples with reference Bloch eigenstates.
+
+Run this command from the repository root, adjusting the download path. Replace `benchmark` with `bulk` or `c2db` for the other experiments. The output directory must be new.
+
+```
+python /path/to/NextHAM-V2-Data/prepare_splits.py benchmark datasets
+```
+
+The script generates local sample lists. You can proceed directly to [training and evaluation](#train-and-evaluate). The raw conversion workflow below is for preparing new structures.
+
 ## Prepare samples
 
 1. In `ABACUS2NextHAM/input/` place ABACUS structures in `structures/` and matching pseudopotentials and numerical orbitals in `pseudo/` and `orbital/`. Check the element mappings and set executable paths, environment scripts and Slurm settings in [constant.py](ABACUS2NextHAM/src/abacus2nextham/constant.py). The example uses ABACUS 3.10.0 LTS for SCF and 3.9.0.18 for initial matrices.
