@@ -1,0 +1,12 @@
+numpy==1.26.3
+scipy==1.15.3
+e3nn==0.5.6
+timm==1.0.17
+torch-geometric==2.6.1
+torch-cluster==1.6.3+pt22cu121
+torch-scatter==2.1.2+pt22cu121
+sympy
+h5py
+tqdm
+matplotlib
+pathos
