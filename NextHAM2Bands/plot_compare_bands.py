@@ -88,11 +88,10 @@ def plot_bands(band1_file, band2_file, stru_file, out_file, mu, emin, emax, klin
     ax.plot(x_coor_array, band_data2, color='red', linewidth=1.5, linestyle='--', alpha=0.7)
     
     # Custom legends
-    ax.plot([], [], color='blue', linewidth=1.5, linestyle='-', label='Band 1')
-    ax.plot([], [], color='red', linewidth=1.5, linestyle='--', label='Band 2')
-    ax.legend(loc="upper right")
+    ax.plot([], [], color='blue', linewidth=1.5, linestyle='-', label='DFT')
+    ax.plot([], [], color='red', linewidth=1.5, linestyle='--', label='NextHAM-V2')
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.01), ncol=2, frameon=False)
     
-    ax.set_title('Band Structure Comparison', fontsize=mysize)
     ax.set_ylabel('E - E$_F$ (eV)', fontsize=mysize)
     ax.set_xlim(0, x_coor_array[-1])
     ax.set_ylim(emin, emax)
