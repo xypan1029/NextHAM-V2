@@ -18,7 +18,7 @@ For raw data conversion and band plots, also provide an ABACUS-enabled ASE insta
 
 ## Data availability
 
-[Download NextHAM-V2-Data from SCNet](https://dzefile.hpccube.com:65011/efile/s/w/bmV4dGhhbQ==_46ce637ba881ad40&) with extraction code **OFhv**. The current link expires on **6 May 2028**. If the link expires, please open an issue in this repository.
+[Download NextHAM-V2-Data from SCNet](https://dzefile.hpccube.com:65011/efile/s/w/bmV4dGhhbQ==_46ce637ba881ad40&) with extraction code **OFhv**.
 
 These are preprocessed training and evaluation samples. Download README.txt, prepare_splits.py and the folders for your experiment. Keep the directory layout. The collection spans tens of terabytes, so download only the subsets you need.
 
